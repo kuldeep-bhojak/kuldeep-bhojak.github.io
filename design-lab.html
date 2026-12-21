@@ -266,7 +266,11 @@
             background: #F8FAFC;
             border: 1px solid #E2E8F0;
             padding: 26px;
-            border-radius: 18px
+            border-radius: 18px;
+            margin-bottom: 20px
+        }
+        .card:hover {
+            box-shadow: 1px 1px 10px #4338CA;
         }
 
         .card img {
@@ -385,22 +389,37 @@
 
         <section id="about">
             <h2>Design Thinking</h2>
-            <p class="sub">Few of the designs-</p>
+            <p class="sub">Few of the designs I practiced — with my first draft vs final version.
+                Left is my version and right is AI generated.
+            </p>
 
-            <div class="card">
-                <h3>Parking Lot — ACID + Row Lock + Pricing by Vehicle Type</h3>
+            <div class="card mb-2">
+                <h3>Parking Lot — ACID + Row Lock + Pricing by Vehicle Type.
+                </h3>
                 <img src="pics/parking_lot_v2.png" alt="PL" />
                 <img src="pics/parking_lot_AI.png" alt="PL_AI" />
+                <div class="footer">
+                    <b>Learning:</b>
+                    ACID + Row Lock prevents double-booking. Pricing by Vehicle Type, not Slot Type.
+                </div>
             </div>
-            <div class="card">
+            <div class="card mb-2">
                 <h3>Notification Service — Kafka + DLQ + Dedup DB</h3>
                 <img src="pics/trade_settle_event_v2.png" alt="notification" />
                 <img src="pics/trade_settle_event_AI.png" alt="notification AI" />
+                <div class="footer">
+                    <b>Learning:</b>
+                    Kafka ID ≠ Idempotency. Dedup DB (trade_id + channel) does.
+                </div>
             </div>
             <div class="card">
                 <h3>TinyURL — Cache + Base62 + Backend owns logic</h3>
                 <img src="pics/tinyurl.png" alt="tiny url" />
                 <img src="pics/tinyurl-AI.png" alt="tiny url AI" />
+                <div class="footer">
+                    <b>Learning:</b>
+                    Backend owns all logic, Cache/DB are dumb storage. Counter + Base62 = no collisions. Always split Write vs Read flow.
+                </div>
             </div>
         </section>
 
